@@ -1,0 +1,380 @@
+
+土壤传感器
+{
+    "properties": [
+        {
+            "identifier": "temperature",
+            "name": "温度",
+            "dataType": {
+                "type": "float",
+                "unit": "℃"
+            },
+            "accessMode": "r"
+        },
+        {
+            "identifier": "humidity",
+            "name": "湿度",
+            "dataType": {
+                "type": "float",
+                "unit": "%"
+            },
+            "accessMode": "r"
+        },
+        {
+            "identifier": "conductivity",
+            "name": "电导率",
+            "dataType": {
+                "type": "float"
+            },
+            "accessMode": "r"
+        },
+        {
+            "identifier": "ph",
+            "name": "PH值",
+            "dataType": {
+                "type": "float"
+            },
+            "accessMode": "r"
+        }
+    ]
+}
+雨水传感器
+{
+    "properties": [
+        {
+            "identifier": "raining",
+            "name": "是否有雨",
+            "dataType": {
+                "type": "bool"
+            },
+            "accessMode": "r"
+        }
+    ]
+}
+人体感应器， 人体感应器 V4
+{
+    "properties": [
+        {
+            "identifier": "body",
+            "name": "是否有人",
+            "dataType": {
+                "type": "bool"
+            },
+            "accessMode": "r"
+        },
+    ]
+}
+断路器
+{
+    "properties": [
+        {
+            "identifier": "on",
+            "name": "开关状态",
+            "dataType": {
+                "type": "bool"
+            },
+            "accessMode": "rw"
+        },
+        {
+            "identifier": "lock",
+            "name": "锁定状态",
+            "dataType": {
+                "type": "bool"
+            },
+            "accessMode": "r"
+        }
+    ],
+    "services": [
+        {
+            "identifier": "on",
+            "name": "开"
+        },
+        {
+            "identifier": "off",
+            "name": "关"
+        },
+        {
+            "identifier": "toggle",
+            "name": "切换"
+        }
+    ]
+}
+断路器（计量）
+{
+    "properties": [
+        {
+            "identifier": "on",
+            "name": "开关状态",
+            "dataType": {
+                "type": "bool"
+            },
+            "accessMode": "rw"
+        },
+        {
+            "identifier": "lock",
+            "name": "锁定状态",
+            "dataType": {
+                "type": "bool"
+            },
+            "accessMode": "r"
+        },
+        {
+            "identifier": "quantity",
+            "name": "电量",
+            "dataType": {
+                "type": "float",
+                "unit": "度"
+            },
+            "accessMode": "r"
+        }
+    ],
+    "services": [
+        {
+            "identifier": "on",
+            "name": "开"
+        },
+        {
+            "identifier": "off",
+            "name": "关"
+        },
+        {
+            "identifier": "toggle",
+            "name": "切换"
+        }
+    ]
+}
+电磁阀
+{
+    "properties": [
+        {
+            "identifier": "on",
+            "name": "开关状态",
+            "dataType": {
+                "type": "bool"
+            },
+            "accessMode": "rw"
+        }
+    ],
+    "services": [
+        {
+            "identifier": "on",
+            "name": "开"
+        },
+        {
+            "identifier": "off",
+            "name": "关"
+        },
+        {
+            "identifier": "toggle",
+            "name": "切换"
+        }
+    ]
+}
+灯，子线路
+{
+    "properties": [
+        {
+            "identifier": "on",
+            "name": "开关状态",
+            "dataType": {
+                "type": "bool"
+            },
+            "accessMode": "rw"
+        }
+    ],
+    "services": [
+        {
+            "identifier": "on",
+            "name": "开"
+        },
+        {
+            "identifier": "off",
+            "name": "关"
+        },
+        {
+            "identifier": "toggle",
+            "name": "切换"
+        }
+    ]
+}
+
+照明模块 R1016
+
+{
+    "properties": [
+        {
+            "identifier": "status",
+            "name": "开关状态",
+            "dataType": {
+                "type": "array",
+                "array": {
+                    "type": "bool"
+                }
+            },
+            "accessMode": "r"
+        }
+    ],
+    "services": [
+        {
+            "identifier": "fullOn",
+            "name": "全开"
+        },
+        {
+            "identifier": "fullOff",
+            "name": "全关"
+        }
+    ]
+}
+
+窗帘电机
+
+{
+    "properties": [
+        {
+            "identifier": "percent",
+            "name": "打开百分比",
+            "dataType": {
+                "type": "int",
+                "min": 0,
+                "max": 100
+            },
+            "accessMode": "rw"
+        }
+    ],
+    "services": [
+        {
+            "identifier": "open",
+            "name": "开"
+        },
+        {
+            "identifier": "close",
+            "name": "关"
+        },
+        {
+            "identifier": "stop",
+            "name": "停"
+        },
+        {
+            "identifier": "percent",
+            "name": "打开百分比",
+            "input": [
+                {
+                    "identifier": "data",
+                    "name": "百分比",
+                    "dataType": {
+                        "type": "int",
+                        "min": 0,
+                        "max": 100
+                    }
+                }
+            ]
+        }
+    ]
+}
+
+卷帘电机
+
+{
+    "properties": [
+        {
+            "identifier": "percent",
+            "name": "打开百分比",
+            "dataType": {
+                "type": "int",
+                "min": 0,
+                "max": 100
+            },
+            "accessMode": "rw"
+        }
+    ],
+    "services": [
+        {
+            "identifier": "open",
+            "name": "开"
+        },
+        {
+            "identifier": "close",
+            "name": "关"
+        },
+        {
+            "identifier": "stop",
+            "name": "停"
+        },
+        {
+            "identifier": "percent",
+            "name": "打开百分比",
+            "input": [
+                {
+                    "identifier": "data",
+                    "name": "百分比",
+                    "dataType": {
+                        "type": "int",
+                        "min": 0,
+                        "max": 100
+                    }
+                }
+            ]
+        },
+        {
+            "identifier": "setUp",
+            "name": "设置上限"
+        },
+        {
+            "identifier": "setDown",
+            "name": "设置下限"
+        }
+    ]
+}
+
+推窗器
+
+{
+    "properties": [
+        {
+            "identifier": "status",
+            "name": "状态",
+            "dataType": {
+                "type": "enum",
+                "enum": {
+                    "0": "停止",
+                    "1": "打开",
+                    "2": "关闭"
+                }
+            },
+            "accessMode": "rw"
+        }
+    ],
+    "services": [
+        {
+            "identifier": "open",
+            "name": "开"
+        },
+        {
+            "identifier": "close",
+            "name": "关"
+        },
+        {
+            "identifier": "stop",
+            "name": "停"
+        }
+    ]
+}
+
+lora 面板
+{
+    "properties": [
+        {
+            "identifier": "action",
+            "name": "面板按键动作",
+            "dataType": {
+                "type": "enum",
+                "enum": {
+                    "1": "按下按键1",
+                    "2": "按下按键2",
+                    "3": "按下按键3"
+                }
+            },
+            "accessMode": "r"
+        }
+    ]
+}

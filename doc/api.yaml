@@ -1,0 +1,670 @@
+openapi: 3.0.0
+info:
+  title: api
+  description: api服务
+  version: 1.0.0
+servers:
+  - url: https://localhost:3333
+
+tags:
+  - name: login
+    description: "登录"
+  - name: locations
+    description: "位置"
+  - name: devices
+    description: "设备"
+  - name: nodes
+    description: "网关"
+  - name: converters
+    description: "转换器"
+  - name: automations
+    description: "自动化"
+
+paths:
+  /login:
+    post:
+      summary: Authenticate user and return a JWT.
+      tags:
+        - login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  description: 用户名
+                password:
+                  type: string
+                  description: 密码
+      responses:
+        "200":
+          description: Successful login. Returns a JWT.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                    description: JWT for authentication.
+                  refresh_token:
+                    type: string
+                  expires_in:
+                    type: integer
+                    description: Token expiration time in seconds.
+
+  /refresh-token:
+    post:
+      summary: 刷新token
+      tags:
+        - login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refresh_token:
+                  type: string
+
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                    description: JWT for authentication.
+                  expires_in:
+                    type: integer
+                    description: Token expiration time in seconds.
+
+  /locations:
+    get:
+      summary: 获取位置列表
+      tags:
+        - locations
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Location"
+    post:
+      summary: 创建位置
+      tags:
+        - locations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Location"
+      responses:
+        "201":
+          description: 用户已创建
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Location"
+  /locations/{uuid}:
+    get:
+      summary: 获取位置信息
+      tags:
+        - locations
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Location"
+    put:
+      summary: 修改位置信息
+      tags:
+        - locations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Location"
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Location"
+    delete:
+      summary: 删除位置信息
+      tags:
+        - locations
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Location"
+
+  /locations/{uuid}/devices:
+    get:
+      summary: 获取某个位置下设备信息列表
+      tags:
+        - locations
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Device"
+
+  /devices/serial:
+    post:
+      summary: 创建串口设备
+      tags:
+        - devices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                addr:
+                  type: integer
+                node_uuid:
+                  type: string
+                name:
+                  type: string
+                model_uuid:
+                  type: string
+                location_uuid:
+                  type: integer
+
+      responses:
+        "201":
+          description: 用户已创建
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Device"
+
+  /devices/converter:
+    post:
+      summary: 创建转换器设备
+      tags:
+        - devices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                converter_uuid:
+                  type: integer
+                name:
+                  type: string
+                model_uuid:
+                  type: string
+                location_uuid:
+                  type: integer
+
+      responses:
+        "201":
+          description: 用户已创建
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Device"
+
+  /devices/{uuid}:
+    get:
+      summary: 获取设备信息
+      tags:
+        - devices
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Device"
+    put:
+      summary: 修改设备信息
+      tags:
+        - devices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Device"
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Device"
+    delete:
+      summary: 删除设备
+      tags:
+        - devices
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Location"
+
+  /nodes:
+    get:
+      summary: 获取网关列表
+      tags:
+        - nodes
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Node"
+
+  /nodes/{uuid}:
+    get:
+      summary: 获取网关信息
+      tags:
+        - nodes
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Node"
+
+  /nodes/{uuid}/serials:
+    get:
+      summary: 网关下串口信息列表
+      tags:
+        - nodes
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Serial"
+
+  /nodes/{uuid}/converters:
+    get:
+      summary: 网关下转换器信息列表
+      tags:
+        - nodes
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Converter"
+
+  /nodes/{uuid}/pairing:
+    put:
+      summary: 网关无线匹配
+      tags:
+        - nodes
+      responses:
+        "200":
+          description: 成功
+
+  /converters:
+    get:
+      summary: 获取转换器列表
+      tags:
+        - converters
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Converter"
+
+  /converters/not-used:
+    get:
+      summary: 获取未连接设备转换器列表
+      tags:
+        - converters
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Converter"
+
+  /commands:
+    post:
+      summary: 设备控制命令
+      tags:
+        - 设备控制
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
+      responses:
+        "201":
+          description: 用户已创建
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Command"
+
+  /states/{uuid}:
+    get:
+      summary: 获取设备状态
+      tags:
+        - 设备状态
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/State"
+
+  /automations:
+    get:
+      summary: 获取自动化列表
+      tags:
+        - automations
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Automation"
+    post:
+      summary: 创建自动化
+      tags:
+        - automations
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AutomationCreate"
+      responses:
+        "201":
+          description: 自动化已创建
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Automation"
+
+  /automations/{uuid}:
+    get:
+      summary: 获取自动化信息
+      tags:
+        - automations
+      parameters:
+        - name: uuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Automation"
+    put:
+      summary: 修改自动化信息
+      tags:
+        - automations
+      parameters:
+        - name: uuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AutomationUpdate"
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Automation"
+    delete:
+      summary: 删除自动化
+      tags:
+        - automations
+      parameters:
+        - name: uuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Automation deleted successfully"
+
+  /models:
+    get:
+      summary: 获取设备类型列表
+      tags:
+        - devices
+      responses:
+        "200":
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DeviceModel"
+
+components:
+  schemas:
+    Location:
+      type: object
+      properties:
+        uuid:
+          type: string
+        name:
+          type: string
+
+    Node:
+      type: object
+      properties:
+        uuid:
+          type: string
+        name:
+          type: string
+    Serial:
+      type: object
+      properties:
+        uuid:
+          type: string
+        addr:
+          type: integer
+        node_uuid:
+          type: string
+    Converter:
+      type: object
+      properties:
+        uuid:
+          type: string
+        name:
+          type: string
+        type:
+          type: integer
+        node_uuid:
+          type: string
+    Device:
+      type: object
+      properties:
+        uuid:
+          type: string
+        name:
+          type: string
+    Command:
+      type: object
+      properties:
+        command:
+          type: string
+        data:
+          type: string
+        device_uuid:
+          type: string
+    State:
+      type: object
+      properties:
+        device_uuid:
+          type: string
+        state:
+          type: map
+
+    Automation:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: 自动化名称
+        enabled:
+          type: boolean
+          description: 是否启用
+        trigger:
+          type: object
+          description: 触发条件
+        action_sets:
+          type: object
+          description: 执行动作集合
+
+    AutomationCreate:
+      type: object
+      required:
+        - name
+        - trigger
+        - action_sets
+      properties:
+        name:
+          type: string
+          description: 自动化名称
+        enabled:
+          type: boolean
+          description: 是否启用
+          default: true
+        trigger:
+          type: object
+          description: 触发条件
+        action_sets:
+          type: object
+          description: 执行动作集合
+
+    AutomationUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 自动化名称
+        enabled:
+          type: boolean
+          description: 是否启用
+        trigger:
+          type: object
+          description: 触发条件
+        action_sets:
+          type: object
+          description: 执行动作集合
+    DeviceModel:
+      type: object
+      properties:
+        uuid:
+          type: string
+        name:
+          type: string
+        model:
+          type: string
+    Venfor:
+      type: object
+      properties:
+        uuid:
+          type: string
+        name:
+          type: string
+        code:
+          type: string
+    DeviceCategory:
+      type: object
+      properties:
+        uuid:
+          type: string
+        name:
+          type: string
+        code:
+          type: string
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []

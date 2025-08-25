@@ -1,0 +1,32 @@
+name model
+
+传感器 sensor
+    土壤传感器 soil_sensor
+    雨水传感器 VMS-3000-YUX-N01 rain_sensor
+    人体感应器 body
+    人体感应器 V4 body_v4
+
+断路器 breaker
+    STB3-125/R stb3_125_r
+    STB3-125/RJ stb3_125_rj
+    STB3L-125/XRJ
+
+执行阀 valve
+    电磁阀 e_valve
+
+照明 light
+    灯 light
+    照明模块（4口） ZDM-4D/20A light_module_4
+    照明模块（8口） ZDM-8D/20A light_module_8
+    照明模块（16口） ZDM-16D/20A light_module_16
+    继电器控制板 R1016 r1016
+
+电机 motor
+    窗帘 motor_curtain
+    卷帘 motor
+    推窗器 motor_fr
+
+开关 controller
+    485开关面板
+
+
