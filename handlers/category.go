@@ -10,7 +10,6 @@ import (
 	"github.com/google/uuid"
 )
 
-// ListLocations gets all locations
 func ListCategories(c *gin.Context) {
 
 	query := `

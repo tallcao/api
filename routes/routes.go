@@ -141,4 +141,16 @@ func Register(r *gin.Engine) {
 		categories.PUT("/:uuid", handlers.UpdateCategory)
 		categories.DELETE("/:uuid", handlers.DeleteCategory)
 	}
+
+	scenes := auth.Group("/scenes")
+	{
+		scenes.GET("", handlers.ListScenes)
+		scenes.GET("/:uuid", handlers.GetScene)
+		scenes.POST("", handlers.CreateScene)
+		scenes.PUT("/:uuid", handlers.UpdateScene)
+		scenes.DELETE("/:uuid", handlers.DeleteScene)
+
+		scenes.PUT("/:uuid/execute", handlers.ExecuteScene)
+
+	}
 }

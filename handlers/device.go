@@ -438,14 +438,13 @@ func DeleteDevice(c *gin.Context) {
 	}
 	defer tx.Rollback()
 
-	// 子设备不能删除
 	m := getDeviceModel(deviceUUID)
 
 	if m == nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Device: model not found"})
 		return
 	}
-
+	// 子设备不能删除
 	if m.Vendor.Code == "ztnet" && m.Model == "line" {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Device: not allowed to be deleted"})
 		return
@@ -628,8 +627,8 @@ func getDeviceModel(uuid string) *models.DeviceModel {
 	query := `
 	SELECT dm.model,v.code
 	FROM devices d
-	LEFT JOIN device_models dm on d.model_uuid=d.uuid
-	LEFT JOIN vendors v on v.uuid=dm.vendor_uuid
+	JOIN device_models dm on d.model_uuid=dm.uuid
+	JOIN vendors v on v.uuid=dm.vendor_uuid
 	WHERE d.uuid = $1
 `
 

@@ -129,7 +129,7 @@ CREATE TABLE IF NOT EXISTS shadows (
 CREATE TABLE IF NOT EXISTS scenes (
     uuid UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name TEXT NOT NULL,
-    action_sets JSONB NOT NULL
+    actions JSONB NOT NULL
 );
 
 -- Add indexes for better query performance
