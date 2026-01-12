@@ -731,7 +731,7 @@ func getChildenUUID(uuid string) ([]string, error) {
 	query := `
 	SELECT device_uuid
 	FROM lines 
-	WHERE l.parent_uuid=$1
+	WHERE parent_uuid=$1
 	`
 	rows, err := database.DB.Query(query, uuid)
 
